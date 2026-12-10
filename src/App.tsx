@@ -51,7 +51,7 @@ function App() {
         {/* Navigation Bar */}
         <header className="border-b border-border/40 bg-card/40 backdrop-blur-xl sticky top-0 z-50">
           <div className="container mx-auto px-4 h-16 flex justify-between items-center">
-            <Link to="/" className="flex items-center space-x-2.5 group">
+            <Link to="/" className="flex items-center gap-1 group">
               <UniGradeLogo size={28} className="transition-transform duration-200 group-hover:scale-105 shrink-0" />
               <h1 className="text-xl font-bold tracking-tight bg-gradient-to-br from-foreground to-foreground/75 bg-clip-text text-transparent">
                 UniGrade
