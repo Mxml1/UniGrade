@@ -58,27 +58,27 @@ function App() {
               </h1>
             </Link>
             
-            <nav className="flex space-x-4 items-center">
+            <nav className="flex items-center gap-2 sm:gap-3">
               <ThemeToggle />
-              <div className="h-6 w-px bg-border/40"></div>
+              <div className="h-6 w-px bg-border/40 shrink-0" />
               {user ? (
                 <>
                   <Link 
                     to="/dashboard" 
-                    className="text-sm font-medium flex items-center space-x-2 text-muted-foreground hover:text-foreground transition-colors"
+                    className="h-9 px-2.5 rounded-lg text-sm font-medium inline-flex items-center gap-2 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors whitespace-nowrap"
                   >
                     <LayoutDashboard size={18} />
                     <span className="hidden sm:inline">Dashboard</span>
                   </Link>
-                  <div className="h-4 w-px bg-border/50 mx-2"></div>
-                  <div className="flex items-center space-x-3">
+                  <div className="h-5 w-px bg-border/50 shrink-0" />
+                  <div className="flex items-center gap-2.5">
                     <div className="text-sm text-right hidden md:block">
                       <p className="font-medium text-foreground leading-none">{user.name}</p>
                       {user.isPremium && <span className="text-[10px] text-primary uppercase font-bold tracking-wider">Premium</span>}
                     </div>
                     <button 
                       onClick={handleLogout}
-                      className="text-muted-foreground hover:text-destructive p-2 rounded-full hover:bg-destructive/10 transition-colors"
+                      className="h-9 w-9 inline-flex items-center justify-center text-muted-foreground hover:text-destructive rounded-lg hover:bg-destructive/10 transition-colors shrink-0"
                       title="Sign Out"
                     >
                       <LogOut size={18} />
@@ -87,10 +87,15 @@ function App() {
                 </>
               ) : (
                 <>
-                  <Link to="/" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Calculator</Link>
+                  <Link 
+                    to="/" 
+                    className="hidden sm:inline-flex items-center h-9 px-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+                  >
+                    Calculator
+                  </Link>
                   <button 
                     onClick={handleLogin}
-                    className="text-sm font-semibold bg-foreground text-background hover:bg-foreground/90 px-5 py-2 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-foreground/10"
+                    className="h-9 px-4 inline-flex items-center justify-center whitespace-nowrap shrink-0 text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg transition-all active:scale-95 shadow-sm"
                   >
                     Sign In to Save
                   </button>
